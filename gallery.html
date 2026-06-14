@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery — GreenHarvestFresh</title>
+<meta name="description" content="A look around GreenHarvestFresh — fresh fruits and vegetables, harvesting in the field, the packhouse, cold-chain delivery and day-to-day farm operations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%2315401F'/%3E%3Cpath d='M24 36C16 32 14 23 16 14c7-1 12 2 14 8 1-3 4-5 4-5 1 6-1 13-10 19Z' fill='%236FA84B'/%3E%3C/svg%3E">
+</head>
+<body data-page="gallery">
+<div class="preloader" id="preloader" aria-hidden="true"><svg class="pl-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#15401F"/><path d="M24 36C16 32 14 23 16 14c7-1 12 2 14 8 1-3 4-5 4-5 1 6-1 13-10 19Z" fill="#6FA84B"/></svg></div>
+<div id="header-mount"></div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="index.html">Home</a> / Gallery</p>
+      <h1>Around the farm</h1>
+      <p class="lead">From orchard rows to the packhouse to the delivery dock — a look at the produce we grow and the work behind every consignment. Tap any image to enlarge.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="masonry" data-gallery id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="section--tight bg-cream">
+    <div class="wrap"><div class="cta-band reveal">
+      <h2>Like what you see?</h2>
+      <p class="lead">Everything here is grown, graded and packed to order. Browse the range or request a quote.</p>
+      <div class="hero-actions"><a class="btn" href="products.html">Browse products</a><a class="btn btn--ghost" href="how-to-order.html">How to order</a></div>
+    </div></div>
+  </section>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <button class="lb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="lb-next" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div>
+    <div class="lb-stage"></div>
+    <div class="lb-cap"></div>
+  </div>
+</div>
+
+<div id="footer-mount"></div>
+<script src="assets/js/produce.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  const A = GHF_ART;
+  const P = (slug, cap) => GHF_CATALOG.photoTag(slug, cap, 700); // real photo + SVG fallback
+  // [art-markup, caption]
+  const items = [
+    [A.scene('field'),    'Orchard rows · morning harvest'],
+    [P('apples','Apples'),'Crisp apples · Grade A'],
+    [A.scene('hands'),    'Hand-picked, sorted on the spot'],
+    [P('tomatoes','Tomatoes'),'Vine tomatoes · picked ripe'],
+    [A.scene('pack'),     'Packhouse · grading & boxing'],
+    [P('oranges','Oranges'),'Citrus · juiced with sunshine'],
+    [A.scene('truck'),    'Cold-chain delivery fleet'],
+    [P('grapes','Grapes'),'Table grapes · seedless'],
+    [A.scene('water'),    'Drip irrigation across the fields'],
+    [P('avocados','Avocados'),'Avocados · ripened to order'],
+    [A.crate(),           'A full harvest crate, ready to go'],
+    [P('carrots','Carrots'),'Carrots · pulled fresh'],
+    [P('mangoes','Mangoes'),'Mangoes · in season'],
+    [P('peppers','Peppers'),'Sweet peppers · mixed colours'],
+    [P('potatoes','Potatoes'),'Potatoes · field to sack'],
+    [P('spinach','Spinach'),'Leafy greens · hydro-cooled'],
+    [P('lemons','Lemons'), 'Lemons · zesty & firm'],
+    [P('cabbage','Cabbage'),'Cabbage · dense heads'],
+  ];
+  const wrap = document.getElementById('gallery');
+  items.forEach(([svg, cap]) => {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.dataset.svg = svg;        // used by lightbox (clean, no caption overlay)
+    t.dataset.cap = cap;
+    t.innerHTML = svg + `<div class="cap">${cap}</div>`;
+    wrap.appendChild(t);
+  });
+  // Lightbox wiring is handled by site.js initLightbox() on DOMContentLoaded —
+  // the tiles above are created synchronously during parse, so they exist by then.
+</script>
+</body>
+</html>
